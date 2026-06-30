@@ -1,0 +1,6 @@
+{
+  "name": "Cell Explorer",
+  "description": "Aplicativo de aprendizado interativo sobre células eucariontes e procariontes para estudantes em sala de aula.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
