@@ -28,21 +28,29 @@ import { motion, AnimatePresence } from 'motion/react';
 export default function App() {
   // Application entry state
   const [hasStarted, setHasStarted] = useState<boolean>(false);
-  
+
   // Navigation & configuration states
   const [activeTab, setActiveTab] = useState<AppTab>('explore');
   const [educationLevel, setEducationLevel] = useState<EducationLevel>('primary');
   const [cellType, setCellType] = useState<CellType>('animal');
   const [selectedOrganelleId, setSelectedOrganelleId] = useState<string | null>(null);
-  
+
   // Custom device frame emulator for classroom engagement
   const [isTabletPreview, setIsTabletPreview] = useState<boolean>(false);
-  
+
   // Trivia facts states
   const [factIndex, setFactIndex] = useState<number>(0);
-  
+
   // Glossary search term
   const [glossarySearch, setGlossarySearch] = useState<string>('');
+
+  // Toast "em breve"
+  const [showComingSoon, setShowComingSoon] = useState<boolean>(false);
+
+  const triggerComingSoon = () => {
+    setShowComingSoon(true);
+    setTimeout(() => setShowComingSoon(false), 2500);
+  };
 
   const currentFact = FACTS_SHUFFLE[factIndex];
   const activeOrganelle = ORGANELLES.find(o => o.id === selectedOrganelleId);
@@ -58,6 +66,10 @@ export default function App() {
   };
 
   const toggleEducationLevel = (level: EducationLevel) => {
+    if (level === 'secondary') {
+      triggerComingSoon();
+      return;
+    }
     setEducationLevel(level);
     playSuccessSound();
   };
@@ -224,7 +236,14 @@ export default function App() {
   });
 
   const renderAppContent = () => (
-    <div className="w-full flex flex-col min-h-screen bg-[#f8fafc] text-slate-900 font-sans p-4 md:p-6 lg:p-8">
+    <div className="w-full flex flex-col min-h-screen bg-[#f8fafc] text-slate-900 font-sans p-4 md:p-6 lg:p-8 relative">
+
+      {/* Toast "em breve" */}
+      {showComingSoon && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white text-xs font-semibold px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2 animate-fade-in pointer-events-none">
+          <span>🚧</span> Ensino Médio está sendo preparado — em breve!
+        </div>
+      )}
       
       {/* APP TOP DASHBOARD HEADER - Elegant Floating Bento Card */}
       <header className="bg-white border border-slate-200/80 px-6 py-4 rounded-[2rem] shadow-sm mb-6">
